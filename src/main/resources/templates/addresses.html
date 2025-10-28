@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>address</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <script src="js/functions.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <h2>Number of addresses: <span th:text="${addresses_amount}">_</span></h2>
+
+    <table>
+        <caption>addresses API examples</caption>
+        <thead>
+            <tr>
+                <th>Request</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <form id="addressFindByIdForm">
+                        <input type="text" id="addressFindId" name="id" placeholder="ID" />
+                        <input type="submit" value="find" />
+                    </form>
+                </td>
+                <td>find address by ID or filtered by parameter(s)</td>
+            </tr>
+            <tr>
+                <td><a th:href="@{/api/v1/addresses}">/api/v1/addresses</a></td>
+                <td>all address entries</td>
+            </tr>
+            <tr>
+                <td><a th:href="@{/api/v1/addresses?offset=0&limit=5}">/api/v1/addresses?offset=0&limit=5</a></td>
+                <td>first page with 5 entities</td>
+            </tr>
+            <tr>
+                <td><a th:href="@{/api/v1/addresses?country=USA}">/api/v1/addresses?country=USA</a>
+                </td>
+                <td>all address with USA</td>
+            </tr>
+            <tr>
+                <td><a th:href="@{/api/v1/addresses?city=Los%20Angeles}">/api/v1/addresses?city=Los%20Angeles</a>
+                </td>
+                <td>all address with Los
+                    Angeles
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <a
+                        th:href="@{/api/v1/addresses?country=USA&city=New%20York}">/api/v1/addresses?country=USA&city=New%20York</a>
+                </td>
+                <td>all address with USA + New York</td>
+            </tr>
+            <tr>
+                <td>
+                    <form id="newAddressForm">
+                        <input type="text" id="country" name="country" placeholder="country" />
+                        <input type="text" id="city" name="city" placeholder="city" />
+                        <input type="text" id="street" name="street" placeholder="street" />
+                        <input id="newAddressSubmitJson" type="submit" value="create address" />
+                        <input type="reset" value="Reset" />
+                    </form>
+                </td>
+                <td>create new address</td>
+            </tr>
+            <tr>
+                <td>
+                    <input id="putAddressId" type="text" name="putAddressId" placeholder="ID" />
+                    <form id="putAddressForm">
+                        <input type="text" id="country" name="country" placeholder="country" />
+                        <input type="text" id="city" name="city" placeholder="city" />
+                        <input type="text" id="street" name="street" placeholder="street" />
+                        <input id="putAddressSubmitJson" type="submit" value="put address" />
+                        <input type="reset" value="Reset" />
+                    </form>
+                </td>
+                <td>put address</td>
+            </tr>
+            <tr>
+                <td>
+                    <form id="patchAddressForm">
+                        <input id="patchAddressId" type="text" name="patchAddressId" placeholder="ID" />
+                        <input type="text" id="country" name="country" placeholder="country" />
+                        <input type="text" id="city" name="city" placeholder="city" />
+                        <input type="text" id="street" name="street" placeholder="street" />
+                        <input id="patchAddressSubmitJson" type="submit" value="patch address" />
+                        <input type="reset" value="Reset" />
+                    </form>
+                </td>
+                <td>patch address</td>
+            </tr>
+            <tr>
+                <td>
+                    <form id="deleteAddressForm">
+                        <input id="deleteAddressId" type="text" name="id" placeholder="ID">
+                        <input id="deleteAddressSubmitJson" type="submit" value="delete address" />
+                    </form>
+                </td>
+                <td>delete by ID</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div id="responseContainer"></div>
+
+    <script th:inline="javascript">
+        setRequestEvent('/api/v1/addresses', 'POST', 'newAddressForm', 'responseContainer');
+        setRequestEvent('/api/v1/addresses', 'PUT', 'putAddressForm', 'responseContainer', 'putAddressId');
+        setRequestEvent('/api/v1/addresses', 'PATCH', 'patchAddressForm', 'responseContainer', 'patchAddressId');
+        setParameterEvent('/api/v1/addresses', 'DELETE', 'deleteAddressForm', 'deleteAddressId', 'responseContainer');
+        setParameterEvent('/api/v1/addresses', 'GET', 'addressFindByIdForm', 'addressFindId', 'responseContainer');
+    </script>
+
+</body>
+
+
+
+</html>

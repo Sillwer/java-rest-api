@@ -1,0 +1,28 @@
+logging.level.org.springframework.web=debug
+logging.level.org.hibernate=error
+#
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.datasource.url=jdbc:postgresql://localhost:5432/databaseName
+spring.datasource.username=login
+spring.datasource.password=password
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQL10Dialect
+#
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+# OPTIMISATION
+spring.jpa.open-in-view=false
+spring.datasource.hikari.auto-commit=false
+# TESTS
+# for confidence
+junit.jupiter.execution.parallel.enabled = false
+junit.jupiter.execution.parallel.mode.default = same_thread
+junit.jupiter.execution.parallel.mode.classes.default = same_thread
+#
+testcontainers.reuse.enable=true
+# DOCUMENTATION
+springdoc.info.title=Mallarae's Store API
+springdoc.info.version=v1.0.0
+springdoc.info.description=Training project about the design of Restfull API
+springdoc.api-docs.path=/spec/index.html
+springdoc.swagger-ui.path=/swagger/index.html
+springdoc.swagger-ui.show-common-extensions=true

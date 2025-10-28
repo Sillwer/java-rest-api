@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>StoreAPI home</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+</head>
+
+<body>
+<h1>Welcome to StoreAPI</h1>
+<h2>today <span th:text="${date}">____</span></h2>
+
+<a th:href="@{/addresses}">test (address) API page</a><br>
+<a th:href="@{http://localhost:8080/swagger/index.html}">API documentation</a>
+</body>
+
+</html>
